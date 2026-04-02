@@ -1,0 +1,11 @@
+# AWS
+sagemaker>=2.0.0,<3.0.0
+boto3
+
+# Data & evaluation
+pandas>=1.5.0
+datasets>=3.4.0
+rouge-score
+
+# Agents
+strands-agents

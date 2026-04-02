@@ -1,0 +1,610 @@
+input,output
+"<instruction>Show total revenue by country</instruction>
+<data_location>s3://product-sales-data/query_results/show_total_revenue_by_country.csv</data_location>
+<schema>columns=['country_code', 'revenue'], dtypes={'country_code': 'str', 'revenue': 'float64'}</schema>
+<stats>120 records, revenue_min=1250.50, revenue_max=45890.75, revenue_mean=15234.80</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/show_total_revenue_by_country.csv')
+
+plt.figure(figsize=(12, 6))
+plt.bar(df['country_code'], df['revenue'])
+plt.xlabel('Country Code')
+plt.ylabel('Revenue (€)')
+plt.title('Total Revenue by Country')
+plt.xticks(rotation=45)
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Count products in each category</instruction>
+<data_location>s3://product-sales-data/query_results/count_products_in_each_categor.csv</data_location>
+<schema>columns=['product_category', 'count'], dtypes={'product_category': 'str', 'count': 'int64'}</schema>
+<stats>4 records, count_min=234, count_max=892, count_mean=512.25</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/count_products_in_each_categor.csv')
+
+plt.figure(figsize=(10, 6))
+plt.barh(df['product_category'], df['count'])
+plt.xlabel('Count')
+plt.ylabel('Product Category')
+plt.title('Product Count by Category')
+plt.grid(axis='x', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Average price by brand tier</instruction>
+<data_location>s3://product-sales-data/query_results/average_price_by_brand_tier.csv</data_location>
+<schema>columns=['brand_tier', 'avg_price'], dtypes={'brand_tier': 'str', 'avg_price': 'float64'}</schema>
+<stats>3 records, avg_price_min=18.50, avg_price_max=95.30, avg_price_mean=48.90</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/average_price_by_brand_tier.csv')
+
+df = df.sort_values('avg_price', ascending=False)
+plt.figure(figsize=(8, 6))
+plt.bar(df['brand_tier'], df['avg_price'], color=['#d4af37', '#c0c0c0', '#cd7f32'])
+plt.xlabel('Brand Tier')
+plt.ylabel('Average Price (€)')
+plt.title('Average Price by Brand Tier')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Display the top 10 best-selling products with their details</instruction>
+<data_location>s3://product-sales-data/query_results/display_the_top_10_best-sellin.csv</data_location>
+<schema>columns=['product_name', 'brand', 'sales_rank', 'price'], dtypes={'product_name': 'str', 'brand': 'str', 'sales_rank': 'int64', 'price': 'float64'}</schema>
+<stats>10 records, sales_rank_min=1, sales_rank_max=10, price_min=12.99, price_max=125.00</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/display_the_top_10_best-sellin.csv')
+
+df = df.sort_values('sales_rank')
+plt.figure(figsize=(10, 8))
+plt.barh(df['product_name'], df['price'])
+plt.xlabel('Price (€)')
+plt.ylabel('Product Name')
+plt.title('Top 10 Best-Selling Products by Price')
+plt.grid(axis='x', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Monthly sales trend over time</instruction>
+<data_location>s3://product-sales-data/query_results/monthly_sales_trend_over_time.csv</data_location>
+<schema>columns=['month', 'sales_count', 'revenue'], dtypes={'month': 'str', 'sales_count': 'int64', 'revenue': 'float64'}</schema>
+<stats>12 records, sales_count_min=1234, sales_count_max=4567, revenue_min=45678.90, revenue_max=189234.50</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/monthly_sales_trend_over_time.csv')
+
+fig, ax1 = plt.subplots(figsize=(12, 6))
+
+ax1.plot(df['month'], df['sales_count'], marker='o', color='#1f77b4', linewidth=2, label='Sales Count')
+ax1.set_xlabel('Month')
+ax1.set_ylabel('Sales Count', color='#1f77b4')
+ax1.tick_params(axis='y', labelcolor='#1f77b4')
+ax1.grid(alpha=0.3)
+
+ax2 = ax1.twinx()
+ax2.plot(df['month'], df['revenue'], marker='s', color='#ff7f0e', linewidth=2, label='Revenue')
+ax2.set_ylabel('Revenue (€)', color='#ff7f0e')
+ax2.tick_params(axis='y', labelcolor='#ff7f0e')
+
+plt.title('Monthly Sales Trend')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()"
+"<instruction>Create a grouped bar chart showing product count by brand tier and category</instruction>
+<data_location>s3://product-sales-data/query_results/create_a_grouped_bar_chart_sho.csv</data_location>
+<schema>columns=['brand_tier', 'product_category', 'count'], dtypes={'brand_tier': 'str', 'product_category': 'str', 'count': 'int64'}</schema>
+<stats>12 records, count_min=45, count_max=234, count_mean=125.50</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+df = pd.read_csv('s3://product-sales-data/query_results/create_a_grouped_bar_chart_sho.csv')
+
+categories = df['product_category'].unique()
+brand_tiers = df['brand_tier'].unique()
+x = np.arange(len(categories))
+width = 0.25
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+for i, tier in enumerate(brand_tiers):
+    data = df[df['brand_tier'] == tier].set_index('product_category')['count'].reindex(categories, fill_value=0)
+    ax.bar(x + i * width, data, width, label=tier)
+
+ax.set_xlabel('Product Category')
+ax.set_ylabel('Count')
+ax.set_title('Product Count by Brand Tier and Category')
+ax.set_xticks(x + width)
+ax.set_xticklabels(categories, rotation=45, ha='right')
+ax.legend()
+ax.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Average rating by brand tier</instruction>
+<data_location>s3://product-sales-data/query_results/average_rating_by_brand_tier.csv</data_location>
+<schema>columns=['brand_tier', 'avg_rating'], dtypes={'brand_tier': 'str', 'avg_rating': 'float64'}</schema>
+<stats>3 records, avg_rating_min=4.2, avg_rating_max=4.8, avg_rating_mean=4.5</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/average_rating_by_brand_tier.csv')
+
+df = df.sort_values('avg_rating', ascending=False)
+plt.figure(figsize=(8, 6))
+colors = ['#2ecc71' if x >= 4.5 else '#f39c12' for x in df['avg_rating']]
+plt.bar(df['brand_tier'], df['avg_rating'], color=colors)
+plt.xlabel('Brand Tier')
+plt.ylabel('Average Rating')
+plt.title('Average Rating by Brand Tier')
+plt.ylim(0, 5)
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Show top 5 countries by number of products</instruction>
+<data_location>s3://product-sales-data/query_results/show_top_5_countries_by_number.csv</data_location>
+<schema>columns=['country_code', 'product_count'], dtypes={'country_code': 'str', 'product_count': 'int64'}</schema>
+<stats>5 records, product_count_min=456, product_count_max=892, product_count_mean=645.80</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/show_top_5_countries_by_number.csv')
+
+plt.figure(figsize=(10, 6))
+plt.bar(df['country_code'], df['product_count'], color='steelblue')
+plt.xlabel('Country Code')
+plt.ylabel('Product Count')
+plt.title('Top 5 Countries by Number of Products')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Price distribution by category showing min, average, and max</instruction>
+<data_location>s3://product-sales-data/query_results/price_distribution_by_category.csv</data_location>
+<schema>columns=['product_category', 'min_price', 'avg_price', 'max_price'], dtypes={'product_category': 'str', 'min_price': 'float64', 'avg_price': 'float64', 'max_price': 'float64'}</schema>
+<stats>4 records, min_price_min=8.50, max_price_max=245.00, avg_price_mean=52.30</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+df = pd.read_csv('s3://product-sales-data/query_results/price_distribution_by_category.csv')
+
+x = np.arange(len(df))
+width = 0.25
+
+fig, ax = plt.subplots(figsize=(12, 6))
+ax.bar(x - width, df['min_price'], width, label='Min Price')
+ax.bar(x, df['avg_price'], width, label='Avg Price')
+ax.bar(x + width, df['max_price'], width, label='Max Price')
+
+ax.set_xlabel('Product Category')
+ax.set_ylabel('Price (€)')
+ax.set_title('Price Distribution by Category')
+ax.set_xticks(x)
+ax.set_xticklabels(df['product_category'], rotation=45, ha='right')
+ax.legend()
+ax.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Revenue by customer segment</instruction>
+<data_location>s3://product-sales-data/query_results/revenue_by_customer_segment.csv</data_location>
+<schema>columns=['customer_segment', 'revenue'], dtypes={'customer_segment': 'str', 'revenue': 'float64'}</schema>
+<stats>3 records, revenue_min=45678.90, revenue_max=156789.50, revenue_mean=98765.40</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/revenue_by_customer_segment.csv')
+
+plt.figure(figsize=(10, 8))
+plt.pie(df['revenue'], labels=df['customer_segment'], autopct='%1.1f%%', startangle=90)
+plt.title('Revenue by Customer Segment')
+plt.axis('equal')
+plt.tight_layout()
+plt.show()"
+"<instruction>Product count by target age group</instruction>
+<data_location>s3://product-sales-data/query_results/product_count_by_target_age_gr.csv</data_location>
+<schema>columns=['target_age_group', 'count'], dtypes={'target_age_group': 'str', 'count': 'int64'}</schema>
+<stats>4 records, count_min=189, count_max=567, count_mean=345.75</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/product_count_by_target_age_gr.csv')
+
+df = df.sort_values('count', ascending=False)
+plt.figure(figsize=(10, 6))
+plt.bar(df['target_age_group'], df['count'], color='coral')
+plt.xlabel('Target Age Group')
+plt.ylabel('Count')
+plt.title('Product Count by Target Age Group')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Show top 10 brands by total revenue</instruction>
+<data_location>s3://product-sales-data/query_results/show_top_10_brands_by_total_re.csv</data_location>
+<schema>columns=['brand', 'total_revenue'], dtypes={'brand': 'str', 'total_revenue': 'float64'}</schema>
+<stats>10 records, total_revenue_min=12345.60, total_revenue_max=234567.80, total_revenue_mean=89456.30</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/show_top_10_brands_by_total_re.csv')
+
+df = df.sort_values('total_revenue')
+plt.figure(figsize=(10, 8))
+plt.barh(df['brand'], df['total_revenue'], color='#9b59b6')
+plt.xlabel('Total Revenue (€)')
+plt.ylabel('Brand')
+plt.title('Top 10 Brands by Total Revenue')
+plt.grid(axis='x', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Stock status distribution</instruction>
+<data_location>s3://product-sales-data/query_results/stock_status_distribution.csv</data_location>
+<schema>columns=['stock_status', 'count'], dtypes={'stock_status': 'str', 'count': 'int64'}</schema>
+<stats>3 records, count_min=234, count_max=1234, count_mean=689.33</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/stock_status_distribution.csv')
+
+colors = ['#2ecc71', '#f39c12', '#e74c3c']
+plt.figure(figsize=(8, 8))
+plt.pie(df['count'], labels=df['stock_status'], autopct='%1.1f%%', colors=colors, startangle=90)
+plt.title('Stock Status Distribution')
+plt.axis('equal')
+plt.tight_layout()
+plt.show()"
+"<instruction>Average price by ingredients type</instruction>
+<data_location>s3://product-sales-data/query_results/average_price_by_ingredients_t.csv</data_location>
+<schema>columns=['ingredients_type', 'avg_price'], dtypes={'ingredients_type': 'str', 'avg_price': 'float64'}</schema>
+<stats>3 records, avg_price_min=28.90, avg_price_max=56.70, avg_price_mean=42.15</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/average_price_by_ingredients_t.csv')
+
+plt.figure(figsize=(8, 6))
+plt.bar(df['ingredients_type'], df['avg_price'], color=['#27ae60', '#3498db', '#e67e22'])
+plt.xlabel('Ingredients Type')
+plt.ylabel('Average Price (€)')
+plt.title('Average Price by Ingredients Type')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Seasonal product distribution</instruction>
+<data_location>s3://product-sales-data/query_results/seasonal_product_distribution.csv</data_location>
+<schema>columns=['season_tag', 'count'], dtypes={'season_tag': 'str', 'count': 'int64'}</schema>
+<stats>5 records, count_min=123, count_max=567, count_mean=345.20</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/seasonal_product_distribution.csv')
+
+season_colors = {'spring': '#2ecc71', 'summer': '#f39c12', 'autumn': '#e67e22', 'winter': '#3498db', 'all_season': '#95a5a6'}
+colors = [season_colors.get(s, '#95a5a6') for s in df['season_tag']]
+
+plt.figure(figsize=(10, 6))
+plt.bar(df['season_tag'], df['count'], color=colors)
+plt.xlabel('Season Tag')
+plt.ylabel('Count')
+plt.title('Seasonal Product Distribution')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Create a heatmap-style visualization of revenue by brand tier and customer segment</instruction>
+<data_location>s3://product-sales-data/query_results/create_a_heatmap-style_visuali.csv</data_location>
+<schema>columns=['brand_tier', 'customer_segment', 'revenue'], dtypes={'brand_tier': 'str', 'customer_segment': 'str', 'revenue': 'float64'}</schema>
+<stats>9 records, revenue_min=12345.60, revenue_max=98765.40, revenue_mean=45678.20</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+df = pd.read_csv('s3://product-sales-data/query_results/create_a_heatmap-style_visuali.csv')
+
+pivot_df = df.pivot(index='brand_tier', columns='customer_segment', values='revenue')
+
+x = np.arange(len(pivot_df.index))
+width = 0.25
+segments = pivot_df.columns
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+for i, segment in enumerate(segments):
+    ax.bar(x + i * width, pivot_df[segment], width, label=segment)
+
+ax.set_xlabel('Brand Tier')
+ax.set_ylabel('Revenue (€)')
+ax.set_title('Revenue by Brand Tier and Customer Segment')
+ax.set_xticks(x + width)
+ax.set_xticklabels(pivot_df.index)
+ax.legend()
+ax.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Top 5 most expensive products</instruction>
+<data_location>s3://product-sales-data/query_results/top_5_most_expensive_products.csv</data_location>
+<schema>columns=['product_name', 'brand', 'price', 'product_category'], dtypes={'product_name': 'str', 'brand': 'str', 'price': 'float64', 'product_category': 'str'}</schema>
+<stats>5 records, price_min=189.50, price_max=345.00, price_mean=245.60</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/top_5_most_expensive_products.csv')
+
+plt.figure(figsize=(10, 6))
+plt.barh(df['product_name'], df['price'], color='#e74c3c')
+plt.xlabel('Price (€)')
+plt.ylabel('Product Name')
+plt.title('Top 5 Most Expensive Products')
+plt.grid(axis='x', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Compare vegan vs non-vegan product count</instruction>
+<data_location>s3://product-sales-data/query_results/compare_vegan_vs_non-vegan_pro.csv</data_location>
+<schema>columns=['type', 'count'], dtypes={'type': 'str', 'count': 'int64'}</schema>
+<stats>2 records, count_min=567, count_max=1234, count_mean=900.50</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/compare_vegan_vs_non-vegan_pro.csv')
+
+plt.figure(figsize=(8, 6))
+colors = ['#27ae60' if t == 'Vegan' else '#95a5a6' for t in df['type']]
+plt.bar(df['type'], df['count'], color=colors)
+plt.xlabel('Product Type')
+plt.ylabel('Count')
+plt.title('Vegan vs Non-Vegan Product Count')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Average rating by product category with product count</instruction>
+<data_location>s3://product-sales-data/query_results/average_rating_by_product_cate.csv</data_location>
+<schema>columns=['product_category', 'avg_rating', 'product_count'], dtypes={'product_category': 'str', 'avg_rating': 'float64', 'product_count': 'int64'}</schema>
+<stats>4 records, avg_rating_min=4.1, avg_rating_max=4.7, product_count_min=234, product_count_max=892</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/average_rating_by_product_cate.csv')
+
+plt.figure(figsize=(10, 6))
+plt.scatter(df['avg_rating'], df['product_count'], s=200, alpha=0.6, color='#3498db')
+
+for i, cat in enumerate(df['product_category']):
+    plt.annotate(cat, (df['avg_rating'].iloc[i], df['product_count'].iloc[i]), 
+                fontsize=9, ha='center')
+
+plt.xlabel('Average Rating')
+plt.ylabel('Product Count')
+plt.title('Average Rating vs Product Count by Category')
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Sales volume by country and category - show top 20 results</instruction>
+<data_location>s3://product-sales-data/query_results/sales_volume_by_country_and_ca.csv</data_location>
+<schema>columns=['country_code', 'product_category', 'total_quantity'], dtypes={'country_code': 'str', 'product_category': 'str', 'total_quantity': 'int64'}</schema>
+<stats>20 records, total_quantity_min=234, total_quantity_max=2345, total_quantity_mean=1123.45</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/sales_volume_by_country_and_ca.csv')
+
+pivot_df = df.pivot_table(index='country_code', columns='product_category', values='total_quantity', fill_value=0)
+pivot_df = pivot_df.head(10)
+
+fig, ax = plt.subplots(figsize=(14, 6))
+pivot_df.plot(kind='bar', stacked=True, ax=ax, colormap='viridis')
+
+ax.set_xlabel('Country Code')
+ax.set_ylabel('Total Quantity')
+ax.set_title('Sales Volume by Country and Category (Top 10 Countries)')
+ax.legend(title='Category', bbox_to_anchor=(1.05, 1), loc='upper left')
+ax.grid(axis='y', alpha=0.3)
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()"
+"<instruction>Compare cosmetics revenue across Scandinavian countries</instruction>
+<data_location>s3://product-sales-data/query_results/compare_cosmetics_revenue_acro.csv</data_location>
+<schema>columns=['country_code', 'revenue'], dtypes={'country_code': 'str', 'revenue': 'float64'}</schema>
+<stats>4 records, revenue_min=23456.70, revenue_max=67890.50, revenue_mean=45234.80</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/compare_cosmetics_revenue_acro.csv')
+
+df = df.sort_values('revenue', ascending=False)
+plt.figure(figsize=(10, 6))
+plt.bar(df['country_code'], df['revenue'], color='#16a085')
+plt.xlabel('Country Code')
+plt.ylabel('Revenue (€)')
+plt.title('Cosmetics Revenue Across Scandinavian Countries')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Luxury vs mass market sales by region - grouped comparison</instruction>
+<data_location>s3://product-sales-data/query_results/luxury_vs_mass_market_sales_by.csv</data_location>
+<schema>columns=['region', 'brand_tier', 'revenue'], dtypes={'region': 'str', 'brand_tier': 'str', 'revenue': 'float64'}</schema>
+<stats>6 records, revenue_min=34567.80, revenue_max=156789.40, revenue_mean=89234.60</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+df = pd.read_csv('s3://product-sales-data/query_results/luxury_vs_mass_market_sales_by.csv')
+
+regions = df['region'].unique()
+brand_tiers = df['brand_tier'].unique()
+x = np.arange(len(regions))
+width = 0.35
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+for i, tier in enumerate(brand_tiers):
+    data = df[df['brand_tier'] == tier].set_index('region')['revenue'].reindex(regions, fill_value=0)
+    ax.bar(x + i * width, data, width, label=tier)
+
+ax.set_xlabel('Region')
+ax.set_ylabel('Revenue (€)')
+ax.set_title('Luxury vs Mass Market Sales by Region')
+ax.set_xticks(x + width / 2)
+ax.set_xticklabels(regions, rotation=45, ha='right')
+ax.legend()
+ax.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Affordable hair products trend over time - monthly count</instruction>
+<data_location>s3://product-sales-data/query_results/affordable_hair_products_trend.csv</data_location>
+<schema>columns=['month', 'count'], dtypes={'month': 'str', 'count': 'int64'}</schema>
+<stats>12 records, count_min=234, count_max=567, count_mean=389.50</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/affordable_hair_products_trend.csv')
+
+plt.figure(figsize=(12, 6))
+plt.plot(df['month'], df['count'], marker='o', linewidth=2, color='#e74c3c')
+plt.xlabel('Month')
+plt.ylabel('Count')
+plt.title('Affordable Hair Products Trend Over Time (Price < €20)')
+plt.xticks(rotation=45)
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Clean beauty market share by country - top 10</instruction>
+<data_location>s3://product-sales-data/query_results/clean_beauty_market_share_by_c.csv</data_location>
+<schema>columns=['country_code', 'clean_products', 'total_products'], dtypes={'country_code': 'str', 'clean_products': 'int64', 'total_products': 'int64'}</schema>
+<stats>10 records, clean_products_min=45, clean_products_max=234, total_products_min=567, total_products_max=1234</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/clean_beauty_market_share_by_c.csv')
+
+df['other_products'] = df['total_products'] - df['clean_products']
+
+fig, ax = plt.subplots(figsize=(12, 6))
+ax.bar(df['country_code'], df['clean_products'], label='Clean Products', color='#27ae60')
+ax.bar(df['country_code'], df['other_products'], bottom=df['clean_products'], 
+       label='Other Products', color='#95a5a6')
+
+ax.set_xlabel('Country Code')
+ax.set_ylabel('Product Count')
+ax.set_title('Clean Beauty Market Share by Country (Top 10)')
+ax.legend()
+ax.grid(axis='y', alpha=0.3)
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()"
+"<instruction>Seasonal revenue comparison</instruction>
+<data_location>s3://product-sales-data/query_results/seasonal_revenue_comparison.csv</data_location>
+<schema>columns=['season_tag', 'revenue'], dtypes={'season_tag': 'str', 'revenue': 'float64'}</schema>
+<stats>5 records, revenue_min=45678.90, revenue_max=123456.70, revenue_mean=89234.50</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/seasonal_revenue_comparison.csv')
+
+colors = ['#2ecc71', '#f39c12', '#e67e22', '#3498db', '#95a5a6']
+plt.figure(figsize=(10, 8))
+plt.pie(df['revenue'], labels=df['season_tag'], autopct='%1.1f%%', colors=colors, startangle=90)
+plt.title('Seasonal Revenue Comparison')
+plt.axis('equal')
+plt.tight_layout()
+plt.show()"
+"<instruction>Online vs retail sales by category</instruction>
+<data_location>s3://product-sales-data/query_results/online_vs_retail_sales_by_cate.csv</data_location>
+<schema>columns=['product_category', 'customer_segment', 'revenue'], dtypes={'product_category': 'str', 'customer_segment': 'str', 'revenue': 'float64'}</schema>
+<stats>8 records, revenue_min=12345.60, revenue_max=89765.40, revenue_mean=45678.90</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+df = pd.read_csv('s3://product-sales-data/query_results/online_vs_retail_sales_by_cate.csv')
+
+categories = df['product_category'].unique()
+segments = df['customer_segment'].unique()
+x = np.arange(len(categories))
+width = 0.35
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+for i, segment in enumerate(segments):
+    data = df[df['customer_segment'] == segment].set_index('product_category')['revenue'].reindex(categories, fill_value=0)
+    ax.bar(x + i * width, data, width, label=segment)
+
+ax.set_xlabel('Product Category')
+ax.set_ylabel('Revenue (€)')
+ax.set_title('Online vs Retail Sales by Category')
+ax.set_xticks(x + width / 2)
+ax.set_xticklabels(categories, rotation=45, ha='right')
+ax.legend()
+ax.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Price range distribution for skincare products</instruction>
+<data_location>s3://product-sales-data/query_results/price_range_distribution_for_s.csv</data_location>
+<schema>columns=['price_range', 'count'], dtypes={'price_range': 'str', 'count': 'int64'}</schema>
+<stats>3 records, count_min=123, count_max=456, count_mean=289.67</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/price_range_distribution_for_s.csv')
+
+range_order = ['Budget', 'Mid-Range', 'Premium']
+df['price_range'] = pd.Categorical(df['price_range'], categories=range_order, ordered=True)
+df = df.sort_values('price_range')
+
+colors = ['#27ae60', '#f39c12', '#e74c3c']
+plt.figure(figsize=(10, 6))
+plt.bar(df['price_range'], df['count'], color=colors)
+plt.xlabel('Price Range')
+plt.ylabel('Count')
+plt.title('Price Range Distribution for Skincare Products')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>New launches vs established products revenue</instruction>
+<data_location>s3://product-sales-data/query_results/new_launches_vs_established_pr.csv</data_location>
+<schema>columns=['product_age', 'revenue'], dtypes={'product_age': 'str', 'revenue': 'float64'}</schema>
+<stats>2 records, revenue_min=45678.90, revenue_max=234567.80, revenue_mean=140123.35</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/new_launches_vs_established_pr.csv')
+
+colors = ['#3498db' if age == 'New' else '#9b59b6' for age in df['product_age']]
+plt.figure(figsize=(8, 6))
+plt.bar(df['product_age'], df['revenue'], color=colors)
+plt.xlabel('Product Age')
+plt.ylabel('Revenue (€)')
+plt.title('New Launches vs Established Products Revenue')
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Travel size products popularity by category with ratings</instruction>
+<data_location>s3://product-sales-data/query_results/travel_size_products_popularit.csv</data_location>
+<schema>columns=['product_category', 'count', 'avg_rating'], dtypes={'product_category': 'str', 'count': 'int64', 'avg_rating': 'float64'}</schema>
+<stats>4 records, count_min=89, count_max=345, avg_rating_min=4.2, avg_rating_max=4.7</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/travel_size_products_popularit.csv')
+
+df = df.sort_values('count', ascending=False)
+
+fig, ax1 = plt.subplots(figsize=(12, 6))
+
+ax1.bar(df['product_category'], df['count'], color='#3498db', alpha=0.7, label='Count')
+ax1.set_xlabel('Product Category')
+ax1.set_ylabel('Count', color='#3498db')
+ax1.tick_params(axis='y', labelcolor='#3498db')
+plt.xticks(rotation=45, ha='right')
+
+ax2 = ax1.twinx()
+ax2.plot(df['product_category'], df['avg_rating'], marker='o', color='#e74c3c', 
+         linewidth=2, markersize=8, label='Avg Rating')
+ax2.set_ylabel('Average Rating', color='#e74c3c')
+ax2.tick_params(axis='y', labelcolor='#e74c3c')
+ax2.set_ylim(0, 5)
+
+plt.title('Travel Size Products Popularity by Category (≤100ml)')
+ax1.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()"
+"<instruction>Multi-dimensional analysis of top performing categories</instruction>
+<data_location>s3://product-sales-data/query_results/multi-dimensional_analysis_of_.csv</data_location>
+<schema>columns=['product_category', 'total_revenue', 'avg_price', 'product_count', 'avg_rating'], dtypes={'product_category': 'str', 'total_revenue': 'float64', 'avg_price': 'float64', 'product_count': 'int64', 'avg_rating': 'float64'}</schema>
+<stats>4 records, total_revenue_min=45678.90, total_revenue_max=234567.80, avg_price_min=25.50, avg_price_max=89.90, product_count_min=234, product_count_max=892, avg_rating_min=4.1, avg_rating_max=4.8</stats>","import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('s3://product-sales-data/query_results/multi-dimensional_analysis_of_.csv')
+
+plt.figure(figsize=(12, 8))
+scatter = plt.scatter(df['avg_price'], df['total_revenue'], 
+                     s=df['product_count']*2, 
+                     c=df['avg_rating'], 
+                     cmap='viridis', 
+                     alpha=0.6, 
+                     edgecolors='black')
+
+for i, cat in enumerate(df['product_category']):
+    plt.annotate(cat, (df['avg_price'].iloc[i], df['total_revenue'].iloc[i]), 
+                fontsize=10, ha='center')
+
+plt.colorbar(scatter, label='Average Rating')
+plt.xlabel('Average Price (€)')
+plt.ylabel('Total Revenue (€)')
+plt.title('Top Performing Categories: Price vs Revenue\n(Bubble size = Product Count)')
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()"

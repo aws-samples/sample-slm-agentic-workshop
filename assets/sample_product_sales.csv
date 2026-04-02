@@ -1,0 +1,7 @@
+sale_id,product_name,product_category,brand,brand_tier,price,volume_ml,quantity,country_code,sale_date,launch_date,customer_segment,target_age_group,certification_tags,ingredients_type,season_tag,rating,stock_status,sales_rank
+1001,Hydrating Shampoo 500ml,hair_care,L'Oréal,mass_market,15.99,500,2,FR,2024-03-15,2023-09-01,retail,26-35,"vegan,cruelty_free",mixed,all_season,4.5,in_stock,12
+1002,Matte Lipstick Red,lip_color,Chanel,luxury,45.00,3,1,DE,2024-03-16,2023-10-15,online,36-50,cruelty_free,synthetic,all_season,4.8,in_stock,5
+1003,Organic Face Cream 50ml,skin_moisturizer,Weleda,premium,28.50,50,3,SE,2024-03-17,2024-01-10,wholesale,36-50,"organic,vegan,natural",natural,winter,4.7,low_stock,8
+1004,Summer Fragrance 100ml,fragrance,Dior,luxury,125.00,100,1,IT,2024-06-10,2024-04-01,retail,26-35,,synthetic,summer,4.9,in_stock,2
+1005,Hair Styling Gel 250ml,hair_styling,Schwarzkopf,premium,22.50,250,1,ES,2024-05-20,2023-11-20,online,18-25,vegan,mixed,spring,4.3,in_stock,18
+1006,Anti-Aging Serum 30ml,skin_moisturizer,La Roche-Posay,premium,65.00,30,2,FR,2024-02-28,2023-08-15,retail,50+,"cruelty_free,natural",natural,all_season,4.6,in_stock,15
