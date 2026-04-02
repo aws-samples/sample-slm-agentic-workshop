@@ -3,10 +3,11 @@
 A hands-on workshop demonstrating how to fine-tune Ministral 8B for specialized tasks, deploy models efficiently using LoRA adapters on Amazon SageMaker, and build intelligent multi-agent systems with Strands for automated data analysis and visualization.
 
 ## Workshop Overview
-This workshop guides you through the complete lifecycle of exploring the end-to-end lifecycle of AI systems from model fine-tuning to deployment and orchestration. You'll work with product sales data to create a multi-agent system that can understand natural language queries, generate SQL, and produce visualizations automatically.
+This workshop guides you through the end-to-end lifecycle of AI systems from model fine-tuning to deployment and orchestration. You'll work with product sales data to create a multi-agent system that can understand natural language queries, generate SQL, and produce visualizations automatically.
 
-Duration: 2-3 hours
-Platform: Workshop Studio (all resources provided)
+**Duration:** 2-3 hours
+
+**Platform:** Workshop Studio (all resources provided)
 
 ## What You'll Build
 
@@ -79,10 +80,7 @@ slm-agentic-workshop/
 │       ├── train.py
 │       └── requirements.txt
 ├── lab2/                              # Deployment + benchmarking
-│   ├── 1-deploy-and-benchmark.ipynb
-│   └── inference/
-│       ├── inference.py
-│       └── requirements.txt
+│   └── 1-deploy-and-benchmark.ipynb
 ├── lab3/                              # Multi-agent system
 │   └── 1-multi-agent-setup.ipynb
 ├── assets/                            # Datasets and diagrams
@@ -90,6 +88,7 @@ slm-agentic-workshop/
 │   ├── training_samples_120.csv
 │   ├── training_dataset_matplotlib_30_v2.csv
 │   ├── benchmark_samples.csv
+│   ├── sample_product_sales.csv
 │   └── agent-slm.png
 ├── requirements.txt                   # Shared dependencies
 └── README.md
