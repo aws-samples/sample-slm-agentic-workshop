@@ -1,6 +1,7 @@
 # AWS
 sagemaker>=2.0.0,<3.0.0
 boto3
+s3fs
 
 # Data & evaluation
 pandas>=1.5.0
