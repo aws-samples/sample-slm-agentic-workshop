@@ -29,3 +29,8 @@ Thumbs.db
 # SageMaker
 *.tar.gz
 *.sagemaker
+
+# Workshop runtime artifacts
+lab1/train_*.jsonl
+lab3/*.db
+.scripts/
